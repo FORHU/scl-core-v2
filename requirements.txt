@@ -13,7 +13,7 @@ httpx==0.27.2
 requests==2.32.2
 
 # --- Data Processing & SCL Core Utils ---
-numpy==1.23.5
+numpy>=2.1.3
 pandas>=2.0.0
 PyYAML==6.0.3
 beautifulsoup4==4.14.3
