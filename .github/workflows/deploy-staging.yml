@@ -35,7 +35,12 @@ env:
 
 jobs:
     deploy:
-        runs-on: ubuntu-latest
+        # arm64, built natively: the target box is a Graviton t4g instance. An x86
+        # runner's docker build produces an amd64-only manifest and the box's
+        # docker pull then refuses it: "no matching manifest for linux/arm64/v8"
+        # (hit this on the first SSM test deploy, 2026-12-08). Matches
+        # chat-wonder-v2-api/.github/workflows/deploy.yml, which hit the same bug.
+        runs-on: ubuntu-24.04-arm
         environment: staging
 
         permissions:
